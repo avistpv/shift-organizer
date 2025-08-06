@@ -1,0 +1,65 @@
+.themeToggle {
+  padding: 0.5rem;
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--bg-secondary);
+  }
+}
+
+.themeSelector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .themeLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    margin: 0;
+    cursor: pointer;
+
+    .theme-icon {
+      font-size: 1.1rem;
+    }
+
+    .theme-text {
+      display: none; // Скрываем текст по умолчанию для экономии места
+
+      @media (min-width: 768px) {
+        display: inline; // Показываем на больших экранах
+      }
+    }
+  }
+
+  .themeSelect {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    min-width: 100px;
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    &:hover {
+      background-color: var(--bg-secondary);
+    }
+
+    option {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+  }
+}

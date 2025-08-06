@@ -1,0 +1,98 @@
+.weekNavigation {
+  margin: 20px auto;
+
+  button {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    margin: 0 0.5rem;
+
+    &:hover {
+      background-color: var(--bg-tertiary);
+    }
+
+    &:disabled {
+      background-color: var(--accent-disabled);
+      color: white;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.weekGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dayCard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 1em;
+  border-radius: 4px;
+  background-color: var(--bg-primary);
+  transition: all 0.2s ease;
+
+  .dayTitle {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .dayDate {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  &.hasShifts {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color);
+    border: 1px solid var(--border-light);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--border-color);
+      box-shadow: 0 2px 4px var(--shadow);
+      background-color: var(--bg-tertiary);
+    }
+  }
+
+  &.dayOff {
+    opacity: 0.6;
+
+    & + &.dayOff {
+      padding-top: 0;
+    }
+  }
+}
+
+.dayHeader {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.dayShifts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5em;
+
+  .shiftCard {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.5rem;
+    width: 100%;
+    text-align: center;
+    color: var(--text-primary);
+
+    &:hover {
+      background-color: var(--bg-tertiary);
+    }
+  }
+}

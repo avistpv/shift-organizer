@@ -1,0 +1,71 @@
+server {
+    listen 80;
+    server_name localhost;
+
+    # Root directory for static files
+    root /var/www/html;
+    index index.html;
+
+    # Client max body size
+    client_max_body_size 50M;
+
+    # Proxy to the Node.js application
+    location /api/ {
+        limit_req zone=api burst=20 nodelay;
+        
+        proxy_pass http://shiftorg-app:3003/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+        
+        # Timeouts
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+    }
+
+    # Handle login endpoint with rate limiting
+    location /api/login {
+        limit_req zone=login burst=5 nodelay;
+        
+        proxy_pass http://shiftorg-app:3003/login;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Serve static files
+    location / {
+        try_files $uri $uri/ /index.html;
+        
+        # Cache static assets
+        location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+            expires 1y;
+            add_header Cache-Control "public, immutable";
+        }
+    }
+
+    # Health check endpoint
+    location /health {
+        access_log off;
+        proxy_pass http://shiftorg-app:3003/health;
+        proxy_set_header Host $host;
+    }
+
+    # Security: Hide .htaccess files
+    location ~ /\.ht {
+        deny all;
+    }
+
+    # Security: Hide sensitive files
+    location ~ /\.(env|git) {
+        deny all;
+    }
+}

@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: shiftorg-server
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - API_PORT=3003
+      - BASE_API_URL=https://app.shiftorganizer.com
+    volumes:
+      - ./data:/app/data
+    networks:
+      - shiftorg-network
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'wget',
+          '--no-verbose',
+          '--tries=1',
+          '--spider',
+          'http://localhost:3003/health',
+          '||',
+          'exit',
+          '1',
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: shiftorg-client
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PROXY_API_URL=http://localhost/api/v1
+    ports:
+      - '80:80'
+    networks:
+      - shiftorg-network
+    depends_on:
+      - server
+
+networks:
+  shiftorg-network:
+    driver: bridge
